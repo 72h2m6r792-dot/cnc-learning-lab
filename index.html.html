@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNC LAB｜数控学习实验室</title>
+<style>
+:root{--bg:#050505;--panel:#111111;--panel2:#191919;--line:#303030;--text:#f1f1f1;--muted:#a0a0a0;--cyan:#d7d7d7;--green:#bdbdbd;--orange:#e0e0e0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#0b1018dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-weight:850;letter-spacing:1.5px;font-size:19px}.logo span{color:var(--cyan)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 68px)}aside{border-right:1px solid var(--line);padding:24px 14px}.navlabel{font-size:11px;color:#637b91;letter-spacing:1.5px;margin:15px 12px 8px}.nav button{width:100%;border:0;background:transparent;color:#a9bbce;text-align:left;padding:12px;border-radius:9px;margin:2px 0;cursor:pointer;font-size:14px}.nav button.active,.nav button:hover{background:#1b2b3c;color:white}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}main{padding:30px clamp(16px,3vw,46px);max-width:1500px;width:100%;margin:auto}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0}.hero p{color:var(--muted);margin:8px 0 0;max-width:650px}.pill{border:1px solid #2a5261;color:var(--cyan);padding:8px 12px;border-radius:8px;font-size:12px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}.card,.panel{background:linear-gradient(145deg,#172332,#111a25);border:1px solid var(--line);border-radius:13px}.card{padding:16px}.card small{color:var(--muted)}.card strong{display:block;font-size:24px;margin:4px 0}.card span{font-size:11px;color:var(--green)}
+.workbench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:15px}.panel{overflow:hidden}.panelhead{display:flex;justify-content:space-between;align-items:center;padding:14px 17px;border-bottom:1px solid var(--line);font-weight:700}.panelhead small{font-weight:400;color:var(--muted)}.viewport{background:linear-gradient(180deg,#0b141e,#0a1119);padding:12px;position:relative}.viewport svg{width:100%;height:auto;display:block;min-height:260px}.viewtag{position:absolute;left:20px;top:18px;font-size:10px;color:#8da6ba;letter-spacing:1px}.controls{display:flex;gap:8px;flex-wrap:wrap;padding:12px 15px;border-top:1px solid var(--line)}button.action{background:#213448;border:1px solid #35516a;color:#eaf7ff;padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:650}button.action.primary{background:var(--cyan);border-color:var(--cyan);color:#06141b}button.action:disabled{opacity:.4;cursor:not-allowed}.editor{background:#0c131c;padding:0}.editor textarea{width:100%;height:300px;resize:vertical;background:#0c131c;color:#cce6f7;border:0;outline:none;padding:17px;font:13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}.status{padding:10px 15px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);min-height:42px}.status.ok{color:var(--green)}.status.warn{color:var(--orange)}.section{margin-top:26px}.section h2{font-size:19px;margin:0 0 13px}.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.lesson{padding:17px;cursor:pointer;transition:.2s}.lesson:hover{transform:translateY(-2px);border-color:#3b7380}.lesson .num{font-size:11px;color:var(--cyan);letter-spacing:1px}.lesson h3{margin:7px 0;font-size:16px}.lesson p{color:var(--muted);font-size:13px;margin:0}.lesson .bar{height:4px;background:#263746;border-radius:4px;margin-top:15px;overflow:hidden}.lesson .bar i{display:block;height:100%;background:var(--cyan);width:0}.lesson.done .bar i{width:100%}.lesson.done .num{color:var(--green)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:13px}.info .panel{padding:17px}.info h3{margin:0 0 8px}.info p,.info li{font-size:13px;color:var(--muted)}.info ul{padding-left:18px;margin:8px 0}.footer{margin-top:28px;padding:16px;border-top:1px solid var(--line);color:#71869a;font-size:11px}
+.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;overflow:auto}.nav{display:flex;min-width:max-content}.navlabel{display:none}.nav button{width:auto;padding:9px 12px}.cards{grid-template-columns:repeat(2,1fr)}.workbench{grid-template-columns:1fr}.lessons{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){header{padding:0 16px}.hero{display:block}.pill{display:inline-block;margin-top:12px}.cards{gap:8px}.card{padding:12px}.lessons,.info{grid-template-columns:1fr}main{padding:22px 13px}.viewport svg{min-height:210px}}
+</style>
+</head>
+<body>
+<header><div class="logo">CNC <span>LAB</span> <small style="font-size:10px;color:#8297aa;font-weight:500">学习实验室</small></div><div style="display:flex;align-items:center;gap:10px"><button class="action" id="themeToggle" style="padding:7px 10px;font-size:12px">⚙ 背景颜色</button><div class="tag">响应式 · 手机 / 电脑</div></div></header>
+<div id="themePanel" class="panel hidden" style="position:fixed;z-index:20;right:18px;top:76px;width:min(330px,calc(100vw - 36px));padding:16px;box-shadow:0 18px 60px #000a">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>外观设置</strong><button id="closeTheme" class="action" style="padding:4px 9px">关闭</button></div>
+<label for="bgColor" style="display:block;color:var(--muted);font-size:12px;margin-bottom:6px">自定义页面背景颜色</label>
+<div style="display:flex;align-items:center;gap:10px"><input id="bgColor" type="color" value="#050505" style="width:48px;height:38px;background:transparent;border:1px solid var(--line);border-radius:7px;padding:2px"><input id="bgHex" value="#050505" maxlength="7" style="min-width:0;flex:1;background:#080808;color:#eee;border:1px solid var(--line);border-radius:7px;padding:9px;font:13px monospace"></div>
+<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px"><button class="action preset" data-color="#050505">纯黑</button><button class="action preset" data-color="#111111">深灰</button><button class="action preset" data-color="#171717">石墨</button><button class="action preset" data-color="#101820">深蓝黑</button><button class="action preset" data-color="#201b17">深棕黑</button></div>
+<p style="font-size:11px;color:var(--muted);margin:12px 0 0">选择颜色会立即应用；刷新页面后恢复默认纯黑。</p>
+</div>
+<div class="layout">
+<aside><div class="navlabel">学习中心</div><nav class="nav">
+<button class="active" data-page="home">⌂　实验室首页</button>
+<button data-page="sim">▣　代码模拟器</button>
+<button data-page="learn">▤　课程路线</button>
+<button data-page="reference">⌘　G代码手册</button>
+</nav><div class="navlabel" style="margin-top:30px">设备知识</div><nav class="nav">
+<button data-page="turn">◉　数控车床</button>
+<button data-page="mill">▦　CNC铣削</button>
+<button data-page="safety">⬡　安全与规范</button>
+</nav></aside>
+<main>
+<section id="home">
+<div class="hero"><div><div class="eyebrow">VIRTUAL CNC WORKSHOP / 01</div><h1>把数控编程，练在<br>真正开机之前。</h1><p>从坐标系、刀具路径到基础 G-code，在可视化虚拟工件上理解加工逻辑。先学原理，再做模拟练习。</p></div><div class="pill">● 系统就绪 · 离线演示</div></div>
+<div class="cards">
+<div class="card"><small>学习模块</small><strong>06</strong><span>从基础到进阶</span></div>
+<div class="card"><small>模拟模式</small><strong>02</strong><span>车削概念 / 铣削概念</span></div>
+<div class="card"><small>代码示例</small><strong>08</strong><span>可编辑练习程序</span></div>
+<div class="card"><small>学习进度</small><strong id="progress">0%</strong><span>本机页面内记录</span></div>
+</div>
+<div class="workbench">
+<div class="panel"><div class="panelhead">虚拟加工视窗 <small>示意模型 · 非工业级仿真</small></div><div class="viewport"><span class="viewtag">3D WORKPIECE PREVIEW</span>
+<svg viewBox="0 0 650 330" role="img" aria-label="虚拟工件示意图"><defs><linearGradient id="metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#8ca9ba"/><stop offset=".48" stop-color="#405d70"/><stop offset="1" stop-color="#1b2e3e"/></linearGradient><linearGradient id="top" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c0d3df"/><stop offset="1" stop-color="#66899f"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<ellipse cx="330" cy="278" rx="230" ry="20" fill="#000" opacity=".35"/>
+<g id="stock"><path d="M145 125 L440 125 L500 157 L205 157 Z" fill="url(#top)" stroke="#a9c7d8"/><path d="M145 125 L205 157 L205 235 L145 203 Z" fill="#385267" stroke="#66889c"/><path d="M205 157 L500 157 L500 235 L205 235 Z" fill="url(#metal)" stroke="#7897aa"/><path d="M145 203 L205 235 L500 235 L440 203 Z" fill="#233b4d" opacity=".7"/></g>
+<g id="tool" transform="translate(0 0)"><path d="M360 58 L410 58 L410 91 L385 112 L360 91 Z" fill="#e3a95e" stroke="#ffe0a8"/><path d="M385 112 L410 91 L424 111 L395 131 Z" fill="#d6e5eb"/><circle cx="395" cy="124" r="5" fill="#4ed8e8"/></g>
+<path id="pathline" d="M235 185 L445 185" stroke="#4ed8e8" stroke-width="2.5" stroke-dasharray="7 6" fill="none" opacity=".8"/>
+<g fill="#89a7b9" font-size="10"><text x="130" y="252">X−</text><text x="506" y="252">X+</text><text x="515" y="155">Y+</text><text x="515" y="238">Z0</text></g>
+<g id="axis" stroke="#4ed8e8" stroke-width="1.5"><path d="M92 270 H145 l-7 -4 m7 4 l-7 4"/><path d="M92 270 V215 l-4 7 m4 -7 l4 7"/></g><text x="150" y="275" fill="#4ed8e8" font-size="10">X</text><text x="83" y="210" fill="#4ed8e8" font-size="10">Z</text></svg></div><div class="controls"><button class="action primary" id="demoRun">▶ 播放演示</button><button class="action" id="reset">↺ 重置视图</button><button class="action" id="switch">切换：铣削示意</button></div></div>
+<div class="panel"><div class="panelhead">程序编辑器 <small>示例：基础路径概念</small></div><div class="editor"><textarea id="code" spellcheck="false">%
+( VIRTUAL DEMO - NOT FOR MACHINE USE )
+G21
+G90
+G00 X10 Z5
+G01 X30 Z5 F100
+G01 X30 Z-20
+G00 X10 Z5
+M30
+%</textarea></div><div class="controls"><button class="action primary" id="check">检查代码</button><button class="action" id="sample">恢复示例</button><button class="action" id="clear">清空</button></div><div class="status" id="status">提示：编辑代码后点击“检查代码”。本模拟器只做基础文本检查，不会生成真实机床指令。</div></div>
+</div>
+<div class="section"><h2>开始你的学习路线</h2><div class="lessons">
+<div class="panel lesson" data-lesson="0"><div class="num">MODULE 01 · 入门</div><h3>认识 CNC 与机床结构</h3><p>理解数控系统、机床坐标、工件与刀具的关系。</p><div class="bar"><i></i></div></div>
+<div class="panel lesson" data-lesson="1"><div class="num">MODULE 02 · 坐标</div><h3>坐标系与基准点</h3><p>了解 X / Y / Z 轴、绝对坐标和相对坐标。</p><div class="bar"><i></i></div></div>
+<div class="panel lesson" data-lesson="2"><div class="num">MODULE 03 · 代码</div><h3>读懂常见 G-code</h3><p>认识运动模式、单位、定位与程序结构。</p><div class="bar"><i></i></div></div>
+<div class="panel lesson" data-lesson="3"><div class="num">MODULE 04 · 刀路</div><h3>刀具路径基础</h3><p>理解直线移动、轮廓、进退刀与路径预览。</p><div class="bar"><i></i></div></div>
+<div class="panel lesson" data-lesson="4"><div class="num">MODULE 05 · 车削</div><h3>数控车床基础</h3><p>了解车床结构、回转工件与车削加工概念。</p><div class="bar"><i></i></div></div>
+<div class="panel lesson" data-lesson="5"><div class="num">MODULE 06 · 铣削</div><h3>CNC 铣削基础</h3><p>了解主轴、刀具、平面与轮廓加工概念。</p><div class="bar"><i></i></div></div>
+</div></div>
+<div class="section info"><div class="panel"><h3>学习建议</h3><p>推荐顺序：机床结构 → 坐标系 → G-code 阅读 → 刀路理解 → 车削 / 铣削概念。每学完一个模块，可点击课程卡片标记完成。</p></div><div class="panel"><h3>重要安全说明</h3><p>本网页是教学演示，不是经过验证的 CNC 控制器或工业仿真软件。不要把示例代码复制到真实机床，也不要依据本网页设置真实设备。真实设备必须在合格教师或专业人员监督下学习。</p></div></div>
+</section>
+<section id="sim" class="hidden"><div class="eyebrow">PRACTICE / 02</div><h1>代码模拟练习</h1><p style="color:var(--muted)">在右侧编辑示例，观察基础代码结构。这里只检查有限的语法标记，不执行或输出可用于真实设备的程序。</p><div class="workbench" style="margin-top:20px"><div class="panel"><div class="panelhead">路径概念预览</div><div class="viewport"><svg viewBox="0 0 600 300"><rect x="100" y="90" width="400" height="130" rx="5" fill="#38556b" stroke="#8ba9bc"/><path d="M120 155 H470 M120 180 H400" stroke="#4ed8e8" stroke-width="3" stroke-dasharray="8 6"/><circle cx="120" cy="155" r="6" fill="#72e0ae"/><text x="110" y="75" fill="#9db5c7" font-size="12">WORKPIECE / TOOLPATH CONCEPT</text><text x="115" y="245" fill="#72e0ae" font-size="11">START</text></svg></div></div><div class="panel"><div class="panelhead">G-code 文本练习</div><div class="editor"><textarea id="code2" spellcheck="false">%
+(READ ONLY PRACTICE)
+G21
+G90
+G00 X10 Z5
+G01 X30 Z5 F100
+M30
+%</textarea></div><div class="controls"><button class="action primary" id="check2">检查结构</button><button class="action" id="copySample">载入入门例子</button></div><div class="status" id="status2">等待检查。</div></div></div></section>
+<section id="learn" class="hidden"><div class="eyebrow">CURRICULUM / 03</div><h1>从零基础开始</h1><p style="color:var(--muted)">建议按顺序学习。课程卡片可标记完成，进度保存在当前浏览器页面会话中。</p><div class="lessons" style="margin-top:20px"><div class="panel lesson" data-lesson="0"><div class="num">01</div><h3>机床与数控系统</h3><p>机床组成、控制系统、工件、刀具和夹具的概念。</p><div class="bar"><i></i></div></div><div class="panel lesson" data-lesson="1"><div class="num">02</div><h3>坐标与基准</h3><p>轴向、工件坐标系、绝对与增量概念。</p><div class="bar"><i></i></div></div><div class="panel lesson" data-lesson="2"><div class="num">03</div><h3>程序结构</h3><p>程序段、地址字、注释、单位与结束标记。</p><div class="bar"><i></i></div></div><div class="panel lesson" data-lesson="3"><div class="num">04</div><h3>运动指令概念</h3><p>快速定位与直线插补的含义，理解而非上机操作。</p><div class="bar"><i></i></div></div><div class="panel lesson" data-lesson="4"><div class="num">05</div><h3>车削知识</h3><p>回转体、外圆、端面、刀具方向等基础知识。</p><div class="bar"><i></i></div></div><div class="panel lesson" data-lesson="5"><div class="num">06</div><h3>铣削知识</h3><p>三轴概念、平面、槽与轮廓加工的基础认识。</p><div class="bar"><i></i></div></div></div></section>
+<section id="reference" class="hidden"><div class="eyebrow">QUICK REFERENCE / 04</div><h1>G-code 入门手册</h1><p style="color:var(--muted)">以下是常见代码的概念性解释。不同控制系统、机床和配置可能存在差异。</p><div class="panel" style="margin-top:20px"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr style="color:var(--cyan)"><th style="padding:13px">代码</th><th>概念</th><th>学习提示</th></tr></thead><tbody id="gtbody"></tbody></table></div></section>
+<section id="turn" class="hidden"><div class="eyebrow">MACHINE KNOWLEDGE / 05</div><h1>数控车床</h1><div class="info" style="margin-top:20px"><div class="panel"><h3>主要组成</h3><ul><li>主轴与卡盘：理解工件回转的结构</li><li>刀架：承载刀具的部件</li><li>床身与导轨：支撑和导向结构</li><li>数控系统：读取并管理程序</li></ul></div><div class="panel"><h3>常见加工概念</h3><ul><li>外圆与端面</li><li>台阶与轮廓</li><li>内孔加工的基本认识</li><li>刀具几何与工件基准</li></ul></div></div><p style="color:var(--muted)">本模块只介绍原理和术语。真实车床存在旋转部件和夹持风险，必须由专业人员进行现场教学。</p></section>
+<section id="mill" class="hidden"><div class="eyebrow">MACHINE KNOWLEDGE / 06</div><h1>CNC 铣削</h1><div class="info" style="margin-top:20px"><div class="panel"><h3>主要组成</h3><ul><li>主轴与刀柄系统</li><li>工作台与夹持系统</li><li>X / Y / Z 轴运动机构</li><li>数控系统与防护结构</li></ul></div><div class="panel"><h3>加工概念</h3><ul><li>平面与台阶</li><li>槽与轮廓</li><li>孔系位置概念</li><li>刀具路径与余量概念</li></ul></div></div><p style="color:var(--muted)">网页不模拟真实切削力、碰撞、夹具、刀具参数或机床限位，不能用于验证真实加工。</p></section>
+<section id="safety" class="hidden"><div class="eyebrow">SAFETY FIRST / 07</div><h1>安全与规范</h1><div class="panel" style="padding:20px;margin-top:20px"><h3>虚拟学习与真实设备必须分开</h3><ul style="color:var(--muted);line-height:2"><li>不要将网页中的任何示例程序直接输入真实机床。</li><li>真实机床学习必须接受合格教师或专业人员指导。</li><li>真实设备的程序、刀具、夹具、坐标和安全设置需按对应机床规范独立核验。</li><li>不要绕过防护装置、联锁或设备安全流程。</li><li>遇到不确定的操作，停止并向现场指导人员确认。</li></ul></div></section>
+<div class="footer">CNC LAB · 交互式入门学习原型　|　仅用于教育与概念演示，不是工业级 CAM / CNC 仿真器。</div>
+</main></div>
+<script>
+const pages=[...document.querySelectorAll('main>section')];
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');pages.forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page));window.scrollTo({top:0,behavior:'smooth'})}));
+let completed=new Set();
+function updateProgress(){let n=completed.size;document.getElementById('progress').textContent=Math.round(n/6*100)+'%';document.querySelectorAll('.lesson').forEach(x=>x.classList.toggle('done',completed.has(x.dataset.lesson)))}
+document.querySelectorAll('.lesson').forEach(x=>x.addEventListener('click',()=>{let k=x.dataset.lesson;completed.has(k)?completed.delete(k):completed.add(k);updateProgress()}));
+const sample=`%\\n( VIRTUAL DEMO - NOT FOR MACHINE USE )\\nG21\\nG90\\nG00 X10 Z5\\nG01 X30 Z5 F100\\nG01 X30 Z-20\\nG00 X10 Z5\\nM30\\n%`;
+function validate(code){let lines=code.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);let known=/^(%|\\(.*\\)|N\\d+\\s*)$|\\b(G00|G01|G02|G03|G20|G21|G28|G40|G41|G42|G54|G90|G91|M00|M01|M02|M03|M04|M05|M06|M30|F\\d+(\\.\\d+)?|S\\d+(\\.\\d+)?|T\\d+)\\b/i;let unknown=lines.filter(x=>!known.test(x));let hasEnd=lines.some(x=>/\\bM30\\b|\\bM02\\b/i.test(x));if(!lines.length)return {ok:false,msg:'代码为空。可以先载入示例。'};if(unknown.length)return {ok:false,msg:'发现暂不识别的行：'+unknown.slice(0,3).join(' / ')+'。此检查器仅支持少量基础标记。'};if(!hasEnd)return {ok:false,msg:'未发现常见程序结束标记 M30 或 M02。请注意：这只是文本检查。'};return {ok:true,msg:'基础文本检查通过：识别到 '+lines.length+' 行，且包含结束标记。并不代表程序安全、正确或可用于真实机床。'}}
+function check(id,status){let r=validate(document.getElementById(id).value);let el=document.getElementById(status);el.textContent=r.msg;el.className='status '+(r.ok?'ok':'warn')}
+document.getElementById('check').onclick=()=>check('code','status');document.getElementById('check2').onclick=()=>check('code2','status2');document.getElementById('sample').onclick=()=>document.getElementById('code').value=sample;document.getElementById('copySample').onclick=()=>document.getElementById('code2').value=sample;document.getElementById('clear').onclick=()=>document.getElementById('code').value='';
+let milling=false,playing=false;document.getElementById('switch').onclick=()=>{milling=!milling;document.getElementById('switch').textContent=milling?'切换：车削示意':'切换：铣削示意';document.getElementById('tool').style.transform=milling?'translate(-95px,45px)':'translate(0,0)';document.getElementById('pathline').setAttribute('d',milling?'M235 185 L235 205 L445 205 L445 185':'M235 185 L445 185')};
+document.getElementById('demoRun').onclick=()=>{let t=document.getElementById('tool');if(playing)return;playing=true;let start=Date.now();function frame(){let p=Math.min((Date.now()-start)/1800,1);t.style.transform=`translate(${Math.sin(p*Math.PI*2)*55}px,${Math.cos(p*Math.PI*2)*13}px)`;if(p<1)requestAnimationFrame(frame);else{t.style.transform='';playing=false}}requestAnimationFrame(frame)};
+document.getElementById('reset').onclick=()=>{document.getElementById('tool').style.transform='';document.getElementById('pathline').style.opacity='.8'};
+let rows=[['G00','快速定位模式','理解为快速移动概念；真实运动取决于控制器与设置。'],['G01','直线插补模式','用于描述沿直线的进给运动概念。'],['G02 / G03','圆弧插补','圆弧方向定义与平面选择需看具体系统。'],['G20 / G21','英制 / 公制单位','单位模式会影响数值解释。'],['G90 / G91','绝对 / 增量编程','区分坐标是相对基准还是相对当前位置。'],['M03 / M04','主轴方向相关指令','不同设备配置不同；此处仅作术语认知。'],['M05','主轴停止相关指令','不要据此推断真实设备状态。'],['M30','程序结束 / 复位常见标记','控制器行为可能因系统而异。']];
+document.getElementById('gtbody').innerHTML=rows.map(r=>`<tr style="border-top:1px solid #26374a"><td style="padding:13px;color:#eaf7ff;font-family:monospace">${r[0]}</td><td>${r[1]}</td><td style="color:#8ea2b8;font-size:13px">${r[2]}</td></tr>`).join('');
+
+const themePanel=document.getElementById('themePanel');
+const bgColor=document.getElementById('bgColor');
+const bgHex=document.getElementById('bgHex');
+function setBackground(value){
+  if(/^#[0-9a-fA-F]{6}$/.test(value)){
+    document.documentElement.style.setProperty('--bg',value);
+    bgColor.value=value;
+    bgHex.value=value;
+  }
+}
+document.getElementById('themeToggle').onclick=()=>themePanel.classList.toggle('hidden');
+document.getElementById('closeTheme').onclick=()=>themePanel.classList.add('hidden');
+bgColor.addEventListener('input',()=>setBackground(bgColor.value));
+bgHex.addEventListener('change',()=>{
+  let value=bgHex.value.trim();
+  if(!value.startsWith('#')) value='#'+value;
+  setBackground(value);
+});
+document.querySelectorAll('.preset').forEach(button=>{
+  button.addEventListener('click',()=>setBackground(button.dataset.color));
+});
+
+</script>
+</body></html>
